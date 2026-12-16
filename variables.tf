@@ -82,6 +82,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.purview_accounts : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.purview_accounts : (
         v.managed_resource_group_name == null || (length(v.managed_resource_group_name) <= 90)
       )
     ])
@@ -119,6 +127,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
